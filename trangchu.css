@@ -1,0 +1,467 @@
+
+:root {
+    --primary-color: #386641;
+    --bg-light: #f9fbf9;
+    --text-dark: #2f3e35;
+    --text-gray: #7f8c8d;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text-dark);
+    margin: 0;
+    padding: 20px;
+}
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto;
+    width: 100%;
+    max-width: 800px;
+}
+
+.search-container {
+    display: flex;
+    width: 100%;
+    background: #ffffff;
+    padding: 8px 12px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e2e8f0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.search-input::placeholder {
+    color: #b2bec3;
+}
+
+.search-btn {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-btn:hover {
+    background-color: #2a4d31;
+}
+
+.products-dashboard {
+    display: block;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.products-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.view-all {
+    color: var(--text-gray);
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px;
+    border: 1px solid #edf2f7;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.product-img-wrapper {
+    background-color: #f5f6f4;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    width: 100%;      
+    height: 180px;
+    overflow: hidden;    
+    padding: 10px;      
+    box-sizing: border-box;
+}
+
+.product-img-wrapper img {
+    max-height: 80px;
+    object-fit: contain;
+    /* THUẬT TOÁN ĐIỀU CHỈNH KHỚP KHUNG */
+    object-fit: contain; /* Hoặc dùng 'cover' nếu bạn muốn ảnh lấp đầy khung không để lại khoảng trống nền */
+    object-position: center; /* Đảm bảo tâm ảnh luôn nằm chính giữa khung */
+    transition: transform 0.3s ease; /* Thêm hiệu ứng thu phóng mượt mà khi hover */
+}
+
+/* Hiệu ứng zoom nhẹ ảnh khi rê chuột vào thẻ sản phẩm */
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.08);
+}
+
+.product-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.product-code {
+    font-size: 11px;
+    color: var(--text-gray);
+    margin: 0 0 15px 0;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 10px;
+}
+.vietgap { background-color: #e3f9eb; color: #2ecc71; }
+.globalgap { background-color: #e3f2fd; color: #3498db; }
+.huuco { background-color: #fff3e0; color: #f39c12; }
+
+.farm-count {
+    color: #95a5a6;
+}
+
+@media (max-width: 900px) {
+    .products-dashboard {
+        grid-template-columns: 1fr;
+    }
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    .search-container {
+        flex-direction: column;
+        border-radius: 15px;
+    }
+    .search-btn {
+        margin-top: 10px;
+        width: 100%;
+    }
+}
+
+.introduce-1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 5%;
+    box-sizing: border-box;
+}
+
+.text-intro-1 {
+    flex: 1;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #444444;
+    text-align: justify;
+}
+
+.text-intro-1 h2, 
+.text-intro-1 strong,
+.text-intro-1::first-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #27ae60;
+    line-height: 1.4;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.img-intro-1 {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-intro-1 img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+}
+
+.img-intro-1 img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(39, 174, 96, 0.15);
+}
+
+@media (max-width: 900px) {
+    .introduce-1 {
+        flex-direction: column-reverse;
+        gap: 30px;
+        margin: 40px auto;
+        text-align: center;
+    }
+    .text-intro-1 {
+        text-align: center;
+    }
+    .img-intro-1 img {
+        max-width: 100%;
+    }
+}
+
+.features-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 15px;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.features-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.features-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #27ae60;
+    margin-bottom: 10px;
+}
+
+.features-header p {
+    font-size: 1rem;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+.feature-card {
+    background: #ffffff;
+    border: 1px solid #edf2f7;
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-card.highlighted {
+    border-top: 4px solid #27ae60;
+    box-shadow: 0 15px 35px rgba(39, 174, 96, 0.06);
+}
+
+.feature-icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background-color: #e3f9eb;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: all 0.4s ease;
+}
+
+.feature-icon-wrapper i {
+    font-size: 28px;
+    color: #27ae60;
+}
+
+.feature-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2f3e35;
+    margin: 0 0 10px 0;
+}
+
+.feature-subtitle {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #555555;
+    margin: 0 0 15px 0;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.feature-subtitle::first-line {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+    color: #27ae60;
+    font-size: 1rem;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(39, 174, 96, 0.12);
+    border-color: #27ae60;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+    background-color: #27ae60;
+}
+
+.feature-card:hover .feature-icon-wrapper i {
+    color: #ffffff;
+}
+
+@media (max-width: 950px) {
+    .features-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .features-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .features-header h2 {
+        font-size: 1.6rem;
+    }
+}
+
+.slogan-cta-section {
+    background: linear-gradient(135deg, #f4f9f5 0%, #e8f5ec 100%);
+    padding: 60px 20px;
+    margin-top: 80px;
+    margin-bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.slogan-cta-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.slogan-icon {
+    font-size: 32px;
+    color: #27ae60;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.slogan-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2f3e35;
+    line-height: 1.5;
+    margin: 0 0 15px 0;
+}
+
+.slogan-subtext {
+    font-size: 1rem;
+    color: #7f8c8d;
+    margin: 0 0 30px 0;
+}
+
+.cta-btn {
+    background-color: #386641;
+    color: #ffffff;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(56, 102, 65, 0.2);
+    transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #2a4d31;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(56, 102, 65, 0.3);
+}
+
+.cta-btn:active {
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(10deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@media (max-width: 768px) {
+    .slogan-cta-section {
+        padding: 45px 15px;
+        margin-top: 50px;
+    }
+    .slogan-text {
+        font-size: 1.4rem;
+    }
+    .slogan-subtext {
+        font-size: 0.9rem;
+    }
+    .cta-btn {
+        padding: 12px 28px;
+        font-size: 0.95rem;
+    }
+}
+

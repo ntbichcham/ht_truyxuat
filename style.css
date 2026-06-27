@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+
+body {
+ font-family: 'Be Vietnam Pro', sans-serif;
+  color: var(--text-dark);
+  /*padding-top: var(--header-h); */
+  min-height: 100vh; display: flex; flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between; /* LỆNH QUAN TRỌNG: Đẩy logo sang trái, menu sang phải để phá vỡ khung lồng */
+    align-items: center;            /* Căn giữa hai khối theo chiều dọc */
+    padding: 0 5%;                  /* Thay vì chỉ padding cứng, dùng % để co giãn đều 2 bên lề */
+    background-color: #81C784;      /* Màu nền của header */
+    box-shadow: 0 2px 5px rgba(188, 205, 195, 0.1); /* Tạo bóng đổ nhẹ */
+    width: 100%; 
+    max-width: 100%;   
+    margin: 0;                /* Đảm bảo thanh header kéo dãn hết màn hình */
+    box-sizing: border-box;         /* Giúp tính toán padding không làm tràn màn hình */
+}
+
+.logo { 
+    flex: 0 0 auto;
+    display: flex; 
+    align-items: center; 
+    
+}
+
+.logo img {
+    height: 80px;
+    width: auto;
+    transition: all 0.4s ease;
+      border-radius: 15px;
+}
+
+.logo img:hover {
+    transform: scale(1.05); 
+}
+
+/* SỬA LẠI: Thêm định dạng cho thẻ chứa danh sách menu nếu cấu trúc của bạn có thẻ <ul> */
+.navigation { 
+    display: flex;
+    list-style: none;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Nếu class .main-nav là thẻ bọc ngoài .navigation, hãy bỏ padding thừa để tránh lệch */
+.main-nav {
+    padding-left: 0; 
+}
+
+.navigation a {
+    text-decoration: none; 
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 700; 
+    font-size: 0.95rem;
+    color: #444; 
+    text-transform: uppercase;
+    letter-spacing: 1px; 
+    padding: 10px 0; 
+    position: relative;
+    transition: color 0.3s;
+}
+
+.navigation a:hover, .navigation a.active { 
+    color: var(--green-dark, #27ae60); /* Bổ sung màu cua nếu biến hệ thống chưa nhận */
+}
+
+.navigation a::after {
+    content: ''; 
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--green-dark, #27ae60);
+    opacity: 0; 
+    transform: translateY(5px); 
+    transition: all 0.3s ease;
+}
+
+.navigation a:hover::after, .navigation a.active::after {
+    opacity: 1; 
+    transform: translateY(0);
+}
+
+/* Khung bọc 2 nút auth */
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Khoảng cách giữa 2 nút */
+    flex-shrink: 0;
+}
+
+/* Định dạng chung cho cả 2 nút */
+.auth-buttons a {
+    text-decoration: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 16px;
+    border-radius: 20px; /* Bo tròn góc nút bấm */
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
+}
+
+/* Định dạng riêng cho nút Đăng Nhập (Nền trong suốt, chữ tối) */
+.auth-buttons .btn-login {
+    color: #333;
+    background-color: transparent;
+    border: 1px solid #444;
+    
+}
+
+.auth-buttons .btn-login:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #000;
+    border-color: #000;
+}
+
+/* Định dạng riêng cho nút Đăng Ký (Nền trắng nổi bật, chữ xanh) */
+.auth-buttons .btn-register {
+    color: #27ae60;
+    background-color: #ffffff;
+    border: 1px solid #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    
+}
+
+.auth-buttons .btn-register:hover {
+    background-color: #27ae60;
+    color: #ffffff;
+    border-color: #27ae60;
+    transform: translateY(-2px); /* Hiệu ứng nhấc nhẹ nút lên khi hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Đảm bảo icon trong nút cân đối */
+.auth-buttons i {
+    font-size: 0.9rem;
+}
+
+
+footer {
+   display: flex;
+    justify-content: space-between; /* LỆNH QUAN TRỌNG: Đẩy logo sang trái, menu sang phải để phá vỡ khung lồng */
+    align-items: center;            /* Căn giữa hai khối theo chiều dọc */
+    padding: 0 5%;                  /* Thay vì chỉ padding cứng, dùng % để co giãn đều 2 bên lề */
+    background-color: #81C784;      /* Màu nền của header */
+    box-shadow: 0 2px 5px rgba(188, 205, 195, 0.1); /* Tạo bóng đổ nhẹ */
+    width: 100%; 
+    max-width: 100%;   
+    margin: 0;                /* Đảm bảo thanh header kéo dãn hết màn hình */
+    box-sizing: border-box; 
+  
+}
+
+/* Hỗ trợ Responsive: Nếu màn hình quá nhỏ thì thu nhỏ khoảng cách lại */
+@media (max-width: 768px) {
+    header {
+        padding: 0 2%;
+    }
+    .navigation {
+        gap: 20px;
+    }
+    .auth-buttons {
+        gap: 8px;
+    }
+    .auth-buttons a {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+}

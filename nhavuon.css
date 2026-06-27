@@ -1,0 +1,131 @@
+ * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        
+        /* Bố cục chia làm 2 phần chính */
+        .main-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── PHẦN 1: BẢN ĐỒ VÀ THỐNG KÊ (Bên trái - Cố định) ── */
+        .left-section {
+            width: 45%;
+            padding: 20px;
+            background-color: #ffffff;
+            border-right: 2px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #2ecc71;
+            text-transform: uppercase;
+        }
+        /* Khung hiển thị bản đồ */
+        #map {
+            width: 100%;
+            flex-grow: 1;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        /* Hộp thống kê diện tích */
+        .stats-box {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .stats-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        .stats-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .stats-sub {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* ── PHẦN 2: DANH SÁCH CHỦ NHÀ VƯỜN (Bên phải - Cuộn được) ── */
+        .right-section {
+            width: 55%;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        /* Lưới danh sách các chủ nhà vườn */
+        .nhavuon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        /* Thẻ thông tin cá nhân của từng chủ vườn */
+        .nhavuon-card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-left: 4px solid #2ecc71; /* Viền xanh điểm nhấn */
+        }
+        .nhavuon-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+        .owner-name {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: bold;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .owner-info {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+        }
+        .owner-info div {
+            margin-bottom: 4px;
+        }
+        .owner-info strong {
+            color: #333;
+            display: inline-block;
+            width: 80px; /* Căn lề đều các chữ tiêu đề nhỏ */
+        }
+
+        /* Responsive khi xem trên máy tính bảng hoặc điện thoại */
+        @media (max-width: 900px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .left-section, .right-section {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            #map {
+                height: 350px;
+            }
+        }
